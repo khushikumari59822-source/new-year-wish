@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy New Year 2027</title>
+<style>
+body{margin:0;font-family:Georgia,serif;background:radial-gradient(circle at 80% 15%,#2b3a67,#050816 60%);color:white;text-align:center;min-height:100vh;padding:20px;box-sizing:border-box}
+.moon{font-size:70px;text-align:right}
+h1{font-size:38px;color:#ffd700}
+.big{font-size:90px;color:#ffd700;font-weight:bold}
+button{background:#ffd700;color:#111;padding:14px 28px;border:none;border-radius:30px;font-size:19px;font-weight:bold}
+.env{font-size:110px;cursor:pointer}
+.letter{background:#fff8e7;color:#333;border-radius:15px;padding:25px;text-align:left;line-height:1.9;font-size:18px}
+.letter h2{color:#d63384;text-align:center}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="moon">🌙</div>
+<p>✨ ⭐ ✨ ⭐ ✨</p>
+
+<div id="s1">
+<p style="font-size:24px;line-height:1.7">🤫<br>A midnight secret<br>is waiting for you...</p>
+<button onclick="start()">Tap to Reveal ✨</button>
+</div>
+
+<div id="s2" class="hide"><div class="big" id="num">3</div></div>
+
+<div id="s3" class="hide">
+<p style="font-size:45px">🎆 ✨ 🎇</p>
+<h1>Happy New Year<br>2027</h1>
+<p style="font-size:24px;line-height:1.7">Dear <b style="color:#ffd700">Saroj Sir</b><br>My Guru 🙏</p>
+<p>Ek chhota sa letter hai aapke liye...</p>
+<div class="env" onclick="openLetter()">💌</div>
+<p>Tap the envelope</p>
+</div>
+
+<div id="s4" class="hide">
+<div class="letter">
+<h2>🎆 Happy New Year 2027 🎆</h2>
+<p><b>Dear Saroj Sir, My Guru,</b></p>
+<p>Naya saal mubarak ho aapko Sir, dil ki gehrai se ye dua hai aapki shishya <b>Khushi</b> ki. Jo beet gaya so beet gaya, ab aane wala har pal aapke liye khushi bhara ho.</p>
+<p>Main <b>Khushi</b> chahti hu ki is naye saal me aapki zindagi me sirf khushiyan aayein. Aapke chehre par hamesha muskurahat rahe, aur aapki aankhon me kabhi aansu na aayein.</p>
+<p>Sir, aapne mujhe sirf padhaya nahi, sahi raasta bhi dikhaya hai. Aapki seekh aur aapka aashirwad hi meri sabse badi taakat hai.</p>
+<p>Aap jo bhi sapna dekhein, wo sach ho jaye. Aap jis kaam me haath dalein, usme safalta mile. Aapko achhi sehat mile, lambi umar mile, aur aapke ghar me hamesha sukh, shanti aur pyaar rahe.</p>
+<p>Purane saal ke dukh aur pareshaniyan wahi peeche chhoot jayein. Naye saal ki har subah aapke liye ek nayi ummeed aur ek nayi khushi lekar aaye.</p>
+<p>Bhagwan kare aapko itni khushiyan milein ki aap gin bhi na paayein. Aapko apno ka saath hamesha mile, aur aap kabhi khud ko akela mehsoos na karein.</p>
+<p>Dil se bas yahi kehna hai <b>Khushi</b> ko, aap hamesha khush rahein, hamesha muskurate rahein, aur ye naya saal aapki zindagi ka sabse khoobsurat saal ban jaye.</p>
+<p style="text-align:center">🎉 <b>Ek baar phir, Happy New Year 2027 Sir</b> 🎉</p>
+<p style="text-align:center;color:#d63384">💖 With Lots of Love and Respect 💖</p>
+<p style="text-align:center;font-size:42px;color:#ff8c00;font-weight:bold;margin:5px">Khushi</p>
+</div>
+</div>
+
+<script>
+let ctx;
+function music(){
+ctx=new (window.AudioContext||window.webkitAudioContext)();
+let notes=[523,659,784,1046,784,659,587,659,523];
+notes.forEach((n,i)=>{
+let o=ctx.createOscillator(),g=ctx.createGain();
+o.frequency.value=n;o.type='sine';
+g.gain.value=0.15;o.connect(g);g.connect(ctx.destination);
+o.start(ctx.currentTime+i*0.45);o.stop(ctx.currentTime+i*0.45+0.4);
+});
+}
+function start(){
+music();
+document.getElementById('s1').className='hide';
+document.getElementById('s2').className='';
+let n=3;
+let t=setInterval(()=>{
+n--;
+if(n==0){clearInterval(t);
+document.getElementById('s2').className='hide';
+document.getElementById('s3').className='';
+}else{document.getElementById('num').innerText=n;}
+},1000);
+}
+function openLetter(){
+music();
+document.getElementById('s3').className='hide';
+document.getElementById('s4').className='';
+window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
